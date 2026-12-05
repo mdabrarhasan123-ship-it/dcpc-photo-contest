@@ -6,55 +6,15 @@
 <title>DCPC Weekly Photo Contest</title>
 <meta name="theme-color" content="#070B26">
 <meta property="og:title" content="DCPC Weekly Photo Contest">
-<meta property="og:description" content="Dhaka College Photography Club এর সাপ্তাহিক ফটোগ্রাফি কন্টেস্ট। এখানে ছবি কথা বলে">
+<meta name="description" content="Dhaka College Photography Club-এর সাপ্তাহিক ফটোগ্রাফি কন্টেস্ট। তোমার সেরা ছবি জমা দাও, বিজয়ী হও।">
+<meta property="og:description" content="DCPC Weekly Photo Contest — এখানে ছবি কথা বলে।">
 <meta property="og:image" content="https://dcpc-photo-contest.vercel.app/hero.png">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/*
-=========== SETUP ===========
-1) Firebase Console: Firestore + Authentication (Email/Password) enable koro. Auth > Users e nijer admin email/password banao.
-2) Cloudinary: free account, Settings > Upload > Unsigned upload preset banao. CLOUD_NAME ar PRESET niche boshao.
-   (Note: baki chobi Firestore theke muche jay, kintu Cloudinary te file thake. Free plan e jothesto jayga ache, chaile Cloudinary Media Library theke mane mane clear koro.)
-3) Firestore Rules (deadline server e enforce hoy, browser bypass kore lav nai):
-
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{db}/documents {
-
-    // Dhaka time (UTC+6). Shonibar=0, Robibar=1 ... Brihospotibar=5, Shukrobar=6
-    function dhakaDow() { return (math.floor((request.time.toMillis() + 21600000) / 86400000) - 2) % 7; }
-    function hasCfg()   { return exists(/databases/$(db)/documents/config/week); }
-    function cfg()      { return get(/databases/$(db)/documents/config/week).data; }
-    function inCfg()    { return hasCfg() && 'startAt' in cfg() && cfg().startAt <= request.time && request.time < cfg().endAt; }
-    // admin panel theke date set kora thakle oita, na hole auto: Shonibar-Brihospotibar khola, Shukrobar bondho
-    function isOpen()   { return inCfg()
-                            ? (request.time < cfg().closeAt && request.resource.data.weekId == cfg().start)
-                            : dhakaDow() != 6; }
-
-    match /config/{d} {
-      allow read: if true;
-      allow write: if request.auth != null;
-    }
-    match /submissions/{id} {
-      allow create: if isOpen()
-        && request.resource.data.winner == false
-        && request.resource.data.keys().hasOnly(['weekId','name','roll','group','section','caption','url','winner','createdAt'])
-        && request.resource.data.name is string && request.resource.data.name.size() < 60
-        && request.resource.data.roll is string && request.resource.data.roll.size() < 15
-        && request.resource.data.group in ['science','business','humanities']
-        && request.resource.data.section is string && request.resource.data.section.size() < 3
-        && id == request.resource.data.weekId + '_' + request.resource.data.roll;
-      allow read, update, delete: if request.auth != null;
-    }
-    match /winners/{id} {
-      allow read, write: if request.auth != null;
-    }
-  }
-}
-4) Admin panel: yoursite.com/#/admin
-=============================
-*/
-:root{--p:#6b3fa0;--p2:#8b5cc7;--bg:#f4effb;--red:#d62828;--ink:#1d1030;--gold:#f5b800}
+/* Setup notes are in README.md. Firestore access rules are in firestore.rules. */
+:root{--p:#3458db;--p2:#6d8eff;--bg:#070b26;--red:#ff5f78;--ink:#f4f7ff;--gold:#ffc83d;--mut:#a9beea;--line:rgba(255,255,255,.14);--glass:rgba(255,255,255,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Hind Siliguri',sans-serif;background:linear-gradient(180deg,#fff,var(--bg) 40%,#c9b0ea);min-height:100vh;color:var(--ink);background-attachment:fixed;overflow-x:hidden}
 .floaters{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -458,6 +418,48 @@ body:has(.wrap:not(.wide))::before{background-image:linear-gradient(rgba(255,255
 .bw figcaption b{display:block;font-size:15px;color:var(--ink)}
 .bw .rk{position:absolute;left:8px;top:8px;background:#FFC83D;color:#0B0F2E;font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px}
 .bw .dl{width:100%;margin-top:8px;padding:8px;font-size:12px;background:rgba(255,255,255,.1);color:#fff!important;border:1px solid var(--line)}
+
+/* DCPC landing refresh: navy, amber, responsive */
+body{background:#070b26;color:#f4f7ff;background-attachment:fixed}
+body::before{background:radial-gradient(900px 600px at 82% -4%,#2447e6aa,transparent 60%),radial-gradient(700px 600px at -8% 42%,#5b3bd144,transparent 60%),#070b26}
+.wrap.lp{max-width:1180px;padding:0 20px 104px;color:#f4f7ff}
+.lp-nav{position:sticky;top:0;z-index:30;margin:0 -20px 20px;padding:0 20px;background:rgba(7,11,38,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.lp-nav-in{max-width:1180px;margin:auto;height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.lp-nav .ico{width:46px;height:46px;animation:none}.lp-nav .ico img{width:100%;height:100%;object-fit:contain}.lp-nav .crest{width:44px;height:44px}
+.lp-links{display:flex;align-items:center;gap:8px}
+.lp-links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
+.lp-links a:hover{color:#fff;background:rgba(255,255,255,.09)}
+.lp .cover{min-height:430px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;border:1px solid var(--line);border-radius:30px;background:#10183c;box-shadow:0 28px 80px #0006}
+.lp .cv-img{opacity:.5;object-position:center 42%}.lp .cover::after{background:linear-gradient(90deg,#070b26f2 0%,#070b26c9 50%,#070b2638 100%)}.lp .cv-top{display:none}
+.lp .cv-txt{position:relative;z-index:2;width:min(720px,100%);padding:44px clamp(24px,6vw,76px);text-align:left}
+.lp .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font:600 12px Inter,sans-serif;letter-spacing:3px}
+.lp .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
+.lp .cv-txt h1{margin:14px 0 8px;text-align:left;color:#fff;font:800 clamp(48px,8vw,88px)/1.14 'Anek Bangla','Hind Siliguri',sans-serif}
+.lp .cv-txt .h-a{display:block;color:#cfe0ff;font-size:.58em}
+.lp .cv-txt .h-b{display:block;background:linear-gradient(100deg,#fff 30%,#9fc2ff);background-clip:text;color:transparent}
+.lp .cv-txt .h-c{display:inline-block;margin-top:10px;padding:2px 20px 7px;border-radius:12px;background:var(--gold);color:#150c33;font-size:.38em;transform:rotate(-2deg)}
+.lp .cv-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.lp .pill{border:1px solid var(--line);border-radius:999px;background:var(--glass);color:#f4f7ff;padding:7px 15px}
+.lp .pill.live::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ff5f78;box-shadow:0 0 12px #ff5f78}
+.lp .cv-lead{max-width:560px;margin:18px 0;color:var(--mut);font-size:18px;line-height:1.7}
+.lp .hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--gold);color:#150c33;text-decoration:none;font-weight:700;box-shadow:0 10px 28px #ffc83d38;transition:transform .2s,box-shadow .2s}
+.lp .hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px #ffc83d55}
+.lp .range{margin:20px 0 12px;color:var(--mut);font-weight:600}
+.lp .film{border:1px solid var(--line);background:rgba(255,255,255,.04);box-shadow:0 18px 50px #0004}
+.lp .fr{color:#dbe5ff}.lp .fr.now,.lp .fr.sel{background:var(--gold);color:#150c33}.lp .fi{color:var(--mut)}
+.lp .card,.lp .stage-card{border:1px solid var(--line);background:rgba(255,255,255,.055);color:var(--ink);border-radius:24px;box-shadow:0 22px 55px #0004}
+.lp .card label{color:#dbe5ff}.lp .card input,.lp .card textarea{border-color:rgba(255,255,255,.17);background:#0d1433;color:#fff}
+.lp .card input::placeholder,.lp .card textarea::placeholder{color:#8598c3}.lp .card input:focus,.lp .card textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffc83d22}
+.lp .chip{border-color:var(--line);background:rgba(255,255,255,.05);color:#dbe5ff}.lp .chip.on,.lp .chip:hover{border-color:var(--gold);background:#ffc83d;color:#150c33}
+.lp .drop{border-color:#7894e8;background:#0d1433;color:#dbe5ff}.lp .closed{border-color:#5267a2;background:#121c46;color:#dbe5ff}.lp .social{color:var(--mut)}
+.lp .bnav{border:1px solid var(--line);background:rgba(7,11,38,.86);backdrop-filter:blur(14px);box-shadow:0 12px 38px #0006}.lp .bnav a{color:#dbe5ff}
+.lp .bnav .cta,.lp .full{background:linear-gradient(135deg,#ffc83d,#ffdb79);color:#150c33}
+.lp .tmcap{color:var(--mut)}.lp .timer div{border:1px solid var(--line);background:var(--glass);box-shadow:none}.lp .timer b{color:var(--gold)}.lp .timer small{color:var(--mut)}
+.lp :focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+@media(max-width:720px){.wrap.lp{padding:0 14px 96px}.lp-nav{margin:0 -14px 14px;padding:0 14px}.lp-links{gap:2px}.lp-links a{font-size:13px;padding:8px}.lp-nav .crest{width:36px;height:36px}.lp .cover{min-height:400px;border-radius:22px}.lp .cv-txt{padding:34px 24px}.lp .cv-txt h1{font-size:clamp(46px,12vw,72px)}.lp .cv-lead{font-size:16px}.lp .cv-img{object-position:58% center}}
+@media(max-width:430px){.lp-links a{font-size:12px;padding:7px 6px}.lp-nav-in{gap:8px}.lp-nav .ico{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.lp *, .lp *::before,.lp *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -604,18 +606,21 @@ async function landing(){
     const info=s===w.close?"ছবি জমার শেষ দিন!অংশগ্রহণ করেছো তো?":s===w.end?"আজ Winner ঘোষণা — সাইটে চোখ রেখো কিন্তু!":i===0?" আজকে contest এর প্রথম দিন! ছবি তুলতে প্রস্তুত তো?":s>w.close?"ফলাফলের অপেক্ষা...":"ছবি জমা দাও এখনই";
     return `<div class="fr ${cls} ${mark}" data-info="${info}"><i>${ic}</i><b>${DAY[d.getDay()]}</b><small>${bn(d.getDate())}</small></div>`}).join("");
 
-  app.innerHTML=`<div class="wrap">
+  app.innerHTML=`<div class="wrap lp">
  
+  <header class="lp-nav"><div class="lp-nav-in">${ICON}<nav class="lp-links" aria-label="প্রধান নেভিগেশন"><a href="#week">এই সপ্তাহ</a><a href="#f">ছবি জমা</a><a href="#/board">মাসের সেরা</a></nav><img class="crest" src="dc-logo.png" alt="Dhaka College"></div></header>
   <div class="cover"><img class="cv-img" src="hero.png" alt="" onerror="this.remove()">
     <div class="cv-top">${ICON}<img class="crest" src="dc-logo.png" alt="Dhaka College" onerror="this.style.visibility='hidden'"></div>
     <div class="cv-txt">
       <div class="eyebrow">DCPC WEEKLY CONTEST</div>
-      <h1><span class="h-a">সাপ্তাহিক</span><span class="h-b">ফটোগ্রাফি</span></h1>
-      <div class="cv-meta"><span class="pill live">কন্টেস্ট</span><span class="pill">DCPC 28</span></div>
+      <h1><span class="h-a">সাপ্তাহিক</span><span class="h-b">ফটোগ্রাফি</span><span class="h-c">কন্টেস্ট</span></h1>
+      <p class="cv-lead">কোনো থিম নেই। তোমার সেরা ক্লিকটাই জমা দাও, বিজয়ী হও আর পয়েন্ট জমিয়ে হও মাসের সেরা ফটোগ্রাফার।</p>
+      <div class="cv-meta"><span class="pill live">লাইভ</span><span class="pill">DCPC ২৮</span></div>
+      <a class="hero-cta" href="#f">এই সপ্তাহে ছবি জমা দাও <span aria-hidden="true">→</span></a>
     </div></div>
   <div class="range">এই সপ্তাহ: ${fmt(w.start)} – ${fmt(w.end)}</div>
 
-  <div class="film"><div class="reel" id="reel">${tl}</div></div><div class="fi" id="fi"></div>
+  <div class="film" id="week"><div class="reel" id="reel">${tl}</div></div><div class="fi" id="fi"></div>
   ${ann?`<div class="stage-card"><h2> এবারের বিজয়ী ঘোষণা!</h2><p>কার্ডে ট্যাপ করো বা নিচের বাটনে চাপ দাও</p>
     <div class="slots" id="slots"></div>
     <button class="full gold" id="rv">কে জিতল? চলো একসাথে রিভিল করি!</button></div>`:""}
@@ -1091,14 +1096,17 @@ async function board(){
 }
 
 function route(){
-  if(location.hash==="#/admin"){ if(!ready)return; user?admin():login(); }
-  else if(location.hash==="#/board")board();
-  else landing();
+  const h=location.hash;
+  document.body.classList.toggle("dk",h!=="#/admin");
+  if(h==="#/admin"){ if(!ready)return; user?admin():login(); return }
+  if(h==="#/board"){board();return}
+  landing();
 }
 addEventListener("hashchange",route);
 // admin week/ঘোষণা বদলালে খোলা সাইট নিজে থেকেই আপডেট হবে
 ["week","announce"].forEach(n=>{let first=true;
-  onSnapshot(doc(db,"config",n),()=>{if(first){first=false;return}if(!["#/admin","#/board"].includes(location.hash))landing()
+  onSnapshot(doc(db,"config",n),()=>{if(first){first=false;return}if(!["#/admin","#/board"].includes(location.hash))landing()},()=>{})
+});
 </script>
 </body>
 </html>
