@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'mdabrarhasan123@gmail.com';
+    }
+    function hasWeek() {
+      return exists(/databases/$(database)/documents/config/week);
+    }
+    function week() {
+      return get(/databases/$(database)/documents/config/week).data;
+    }
+    function submissionsOpen() {
+      return hasWeek()
+        && 'startAt' in week()
+        && week().startAt <= request.time
+        && request.time < week().closeAt
+        && request.resource.data.weekId == week().start;
+    }
+    match /config/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /submissions/{submissionId} {
+      allow create: if submissionsOpen()
+        && request.resource.data.keys().hasAll([
+          'weekId', 'name', 'roll', 'phone', 'email', 'group',
+          'section', 'caption', 'url', 'winner', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'weekId', 'name', 'roll', 'phone', 'email', 'group',
+          'section', 'caption', 'url', 'winner', 'createdAt'
+        ])
+        && request.resource.data.winner == false
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 50
+        && request.resource.data.roll is string
+        && request.resource.data.roll.matches('^[0-9]{1,4}$')
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^01[3-9][0-9]{8}$')
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('^[^@]+@gmail[.]com$')
+        && request.resource.data.group in ['science', 'business', 'humanities']
+        && request.resource.data.section is string
+        && request.resource.data.section.size() == 1
+        && request.resource.data.caption is string
+        && request.resource.data.caption.size() <= 200
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('^https://res[.]cloudinary[.]com/.+')
+        && submissionId == request.resource.data.weekId + '_'
+          + request.resource.data.group + '_'
+          + request.resource.data.roll;
+      allow read, update, delete: if isAdmin();
+    }
+    match /winners/{winnerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
