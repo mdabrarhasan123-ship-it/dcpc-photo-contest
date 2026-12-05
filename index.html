@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DCPC Weekly Photo Contest</title>
+<meta name="theme-color" content="#070B26">
+<meta property="og:title" content="DCPC Weekly Photo Contest">
+<meta property="og:description" content="Dhaka College Photography Club এর সাপ্তাহিক ফটোগ্রাফি কন্টেস্ট। এখানে ছবি কথা বলে">
+<meta property="og:image" content="https://dcpc-photo-contest.vercel.app/hero.png">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /*
@@ -412,6 +416,48 @@ h1{font-size:clamp(36px,11vw,58px);line-height:1.15}
 .spot img{max-width:88vw;max-height:56vh;border-radius:18px;border:4px solid var(--gold);box-shadow:0 0 60px #f5b800aa}
 .spot h2{font-size:32px}
 @media (max-width:640px){.podium{gap:6px}.pd,.pd.r1{min-height:130px}.ad-tabs button{padding:9px 10px;font-size:13px}}
+/* ===== NAVY + AMBER ===== */
+body:has(.wrap:not(.wide)){--p:#FFC83D;--p2:#5FD4FF;--ink:#F4F7FF;--mut:#A9BEEA;--line:rgba(255,255,255,.14);background:radial-gradient(900px 620px at 85% -8%,#2447E6aa,transparent 62%),radial-gradient(700px 560px at -10% 105%,#6a3dd855,transparent 60%),#070B26;color:var(--ink)}
+body:has(.wrap:not(.wide))::before{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)}
+.wrap:not(.wide) :is(h1,h2,.sub,.range,label,.top b){color:var(--ink)}
+.wrap:not(.wide) .kick{color:var(--p)}
+.wrap:not(.wide) :is(.card,.fi,.timer div){background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:0 20px 50px #0006;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink)}
+.wrap:not(.wide) .timer b{color:var(--p)}
+.wrap:not(.wide) .timer small{color:var(--mut)}
+.wrap:not(.wide) :is(input,textarea,select){background:rgba(255,255,255,.06);border:1.5px solid var(--line);color:var(--ink)}
+.wrap:not(.wide) :is(input,textarea)::placeholder{color:#7F94C8}
+.wrap:not(.wide) :is(input,textarea):focus{outline:2px solid var(--p)}
+.wrap:not(.wide) button{color:#0B0F2E}
+.wrap:not(.wide) .chip{background:rgba(255,255,255,.08);color:var(--ink);border:1.5px solid var(--line)}
+.wrap:not(.wide) .chip.on{color:#0B0F2E}
+.wrap:not(.wide) .chip[data-g].on{color:#fff}
+.wrap:not(.wide) .drop{background:rgba(255,255,255,.04);border-color:rgba(255,200,61,.6);color:var(--p)}
+.wrap:not(.wide) .full{background:linear-gradient(90deg,#FFC83D,#FFE27A);color:#0B0F2E;box-shadow:0 12px 30px #FFC83D44}
+.wrap:not(.wide) .lb{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.wrap:not(.wide) .lb.first{background:linear-gradient(135deg,rgba(255,200,61,.3),rgba(255,200,61,.08));box-shadow:0 0 30px #FFC83D33}
+.wrap:not(.wide) .lb .pt{color:#FFC83D}
+.wrap:not(.wide) .lb small{color:var(--mut)}
+.wrap{padding-bottom:110px}
+.bnav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:8px;border-radius:999px;background:rgba(10,16,52,.84);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px #0008;white-space:nowrap}
+.bnav a{color:#A9BEEA;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px}
+.bnav a.on{background:rgba(255,255,255,.12);color:#fff}
+.bnav a.cta{background:#FFC83D;color:#0B0F2E;font-weight:700}
+.pod{display:flex;align-items:flex-end;gap:10px;margin:6px 0 16px}
+.pod>div{flex:1;text-align:center;min-width:0}
+.pod .av{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;border:3px solid var(--line);display:block}
+.pod .b1 .av{border-color:#FFC83D;box-shadow:0 0 34px #FFC83D66}
+.pod .step{margin-top:8px;border-radius:14px;padding:12px 4px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid var(--line);word-break:break-word}
+.pod .b1 .step{background:linear-gradient(180deg,#FFC83D,#E9A91A);color:#0B0F2E;padding:22px 4px}
+.pod .b2 .step{padding:16px 4px}
+.pod small{display:block;font-weight:500;color:var(--mut)}
+.pod .b1 small{color:#4a3a00}
+.bw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.bw figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.bw img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;cursor:zoom-in}
+.bw figcaption{padding:8px 10px 10px;font-size:12px;color:var(--mut)}
+.bw figcaption b{display:block;font-size:15px;color:var(--ink)}
+.bw .rk{position:absolute;left:8px;top:8px;background:#FFC83D;color:#0B0F2E;font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px}
+.bw .dl{width:100%;margin-top:8px;padding:8px;font-size:12px;background:rgba(255,255,255,.1);color:#fff!important;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -608,7 +654,7 @@ async function landing(){
       <a class="fb" href="https://www.facebook.com/dcpc.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8s-1.4-.3-2.8-.3c-2.9 0-4.6 1.7-4.6 4.8v2.2H6.7v3.3h2.8V22h4z"/></svg>Facebook</a>
       <a class="ig" href="https://www.instagram.com/dcpc.club" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
     </div>
-    <small>© Dhaka College Photography Club</small></div></div>`;
+<small>© Dhaka College Photography Club</small></div></div>${nav("h")}`;
 
   reveals();
   if(!closed){
@@ -997,15 +1043,62 @@ onAuthStateChanged(auth,u=>{
   ready=true;
   route();
 });
+const nav=a=>`<nav class="bnav"><a href="#/" class="${a==="h"?"on":""}">হোম</a><a href="#/" class="cta" onclick="setTimeout(()=>{const f=document.getElementById('f');f&&f.scrollIntoView({behavior:'smooth',block:'center'})},600)">ছবি জমা দাও</a><a href="#/board" class="${a==="b"?"on":""}">লিডারবোর্ড</a></nav>`;
+
+function loadImg(src){return new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function shareCard(x,btn){
+  const t=btn.textContent;btn.disabled=true;btn.textContent="তৈরি হচ্ছে...";
+  try{await document.fonts.ready}catch(e){}
+  const [ph,lg,ic]=await Promise.all([loadImg(x.url),loadImg("dc-logo.png"),loadImg(ICON_SRC)]);
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
+  const bg=g.createLinearGradient(0,0,0,1350);bg.addColorStop(0,"#0D1A6E");bg.addColorStop(1,"#070B26");g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+  if(ph){const W=952,H=760,X=64,Y=210,s=Math.max(W/ph.width,H/ph.height),w=ph.width*s,h=ph.height*s;
+    g.save();g.beginPath();g.roundRect(X,Y,W,H,32);g.clip();g.drawImage(ph,X+(W-w)/2,Y+(H-h)/2,w,h);g.restore()}
+  g.strokeStyle="#FFC83D";g.lineWidth=6;g.beginPath();g.roundRect(64,210,952,760,32);g.stroke();
+  if(ic)g.drawImage(ic,64,64,96*ic.width/ic.height,96);
+  if(lg){const lw=96*lg.width/lg.height;g.drawImage(lg,1016-lw,64,lw,96)}
+  g.fillStyle="#FFC83D";g.font="700 40px 'Hind Siliguri',sans-serif";g.fillText(`${["","১ম","২য়","৩য়"][x.rank]||""} স্থান`,64,1050);
+  g.fillStyle="#fff";let fs=80;do{g.font=`800 ${fs}px 'Hind Siliguri',sans-serif`;fs-=4}while(g.measureText(x.name).width>952&&fs>32);
+  g.fillText(x.name,64,1140);
+  g.fillStyle="#A9BEEA";g.font="500 36px 'Hind Siliguri',sans-serif";
+  g.fillText(`${GL[x.group]||""} ${x.section||""} • রোল ${bn(x.roll)}`,64,1200);
+  g.fillText("DCPC সাপ্তাহিক ফটোগ্রাফি কন্টেস্ট",64,1290);
+  c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`dcpc-winner-${x.rank}-${x.roll}.png`;a.click();btn.disabled=false;btn.textContent=t},"image/png");
+}
+
+async function board(){
+  clearInterval(tick);
+  const mo=iso(new Date()).slice(0,7);
+  app.innerHTML=`<div class="wrap"><div class="hero"><div class="kick">LEADERBOARD</div><h1>মাসের সেরা</h1><div class="range">${bn(mo)}</div></div><div class="card" id="bd">লোড হচ্ছে…</div>${nav("b")}</div>`;
+  let rows=[];
+  try{rows=(await getDocs(query(collection(db,"winners"),where("month","==",mo)))).docs.map(d=>d.data())}catch(e){}
+  const by={};
+  rows.forEach(x=>{const k=(x.group||"")+"_"+x.roll;
+    const p=by[k]||(by[k]={name:x.name,roll:x.roll,group:x.group,section:x.section,pts:0,ph:[]});
+    p.pts+=x.points||0;p.ph.push(x)});
+  const a=Object.values(by).sort((x,y)=>y.pts-x.pts);
+  const cover=p=>[...p.ph].sort((x,y)=>x.rank-y.rank)[0].url;
+  const top=a.slice(0,3);
+  const pod=top.length?`<div class="pod">${[1,0,2].filter(i=>top[i]).map(i=>{const p=top[i];
+    return `<div class="b${i+1}"><img class="av" src="${esc(cover(p))}" alt=""><div class="step">${bn(i+1)}<br>${esc(p.name)}<small>${bn(p.pts)} পয়েন্ট</small></div></div>`}).join("")}</div>`:"";
+  const list=a.map((p,i)=>`<div class="lb ${i===0?"first":""}"><div class="rn">${bn(i+1)}</div><div><b>${esc(p.name)}</b><br><small>রোল ${esc(p.roll)} • ${GL[p.group]||""} ${esc(p.section||"")}</small></div><div class="pt">${bn(p.pts)}<small>পয়েন্ট</small></div></div>`).join("");
+  $("#bd").innerHTML=a.length?pod+list:`<div class="closed">এই মাসে এখনো কোনো ফলাফল প্রকাশ হয়নি।</div>`;
+  const wk=[...rows].sort((x,y)=>y.weekId.localeCompare(x.weekId)||x.rank-y.rank);
+  if(wk.length){
+    $("#bd").insertAdjacentHTML("afterend",`<div class="card"><h2 style="margin-bottom:12px">সাপ্তাহিক বিজয়ীরা</h2><div class="bw">${wk.map((x,i)=>`<figure><span class="rk">${bn(x.rank)}</span><img src="${esc(x.url)}" onclick="window.open(this.src)" alt=""><figcaption><b>${esc(x.name)}</b>${fmt(x.weekId)} এর সপ্তাহ<button class="dl" data-i="${i}">শেয়ার কার্ড</button></figcaption></figure>`).join("")}</div></div>`);
+    document.querySelectorAll(".bw .dl").forEach(b=>b.onclick=()=>shareCard(wk[b.dataset.i],b));
+  }
+}
+
 function route(){
   if(location.hash==="#/admin"){ if(!ready)return; user?admin():login(); }
+  else if(location.hash==="#/board")board();
   else landing();
 }
 addEventListener("hashchange",route);
 // admin week/ঘোষণা বদলালে খোলা সাইট নিজে থেকেই আপডেট হবে
 ["week","announce"].forEach(n=>{let first=true;
-  onSnapshot(doc(db,"config",n),()=>{if(first){first=false;return}if(location.hash!=="#/admin")landing()},()=>{})});
-if(location.hash!=="#/admin")landing();
+  onSnapshot(doc(db,"config",n),()=>{if(first){first=false;return}if(!["#/admin","#/board"].includes(location.hash))landing()
 </script>
 </body>
 </html>
