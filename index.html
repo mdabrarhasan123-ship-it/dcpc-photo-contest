@@ -6,7 +6,7 @@
 <title>DCPC Weekly Photo Contest</title>
 <meta name="theme-color" content="#070B26">
 <meta property="og:title" content="DCPC Weekly Photo Contest">
-<meta name="description" content="Dhaka College Photography Club-এর সাপ্তাহিক ফটোগ্রাফি কন্টেস্ট। তোমার সেরা ছবি জমা দাও, বিজয়ী হও।">
+<meta name="description" content="Dhaka College Photography Club-এর সাপ্তাহিক ফটোগ্রাফি কন্টেস্ট। তোমার সেরা ছবি জমা দাও, বিজয়ী হও।">
 <meta property="og:description" content="DCPC Weekly Photo Contest — এখানে ছবি কথা বলে।">
 <meta property="og:image" content="https://dcpc-photo-contest.vercel.app/dc pukur.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -460,6 +460,70 @@ body::before{background:radial-gradient(900px 600px at 82% -4%,#2447e6aa,transpa
 @media(max-width:430px){.lp-links a{font-size:12px;padding:7px 6px}.lp-nav-in{gap:8px}.lp-nav .ico{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.lp *, .lp *::before,.lp *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* ================= v3: VIEWFINDER UI ================= */
+:root{--ink:#f4f7ff;--mut:#a9beea;--gold:#ffc83d;--line:rgba(255,255,255,.12);--panel:rgba(255,255,255,.055)}
+.floaters,.aurora i:nth-child(2),.aurora i:nth-child(3){display:none}
+#prog-top{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:80;pointer-events:none}
+body .lp .cover{min-height:min(640px,82vh);align-items:flex-end;border-radius:24px}
+body .lp .cv-img{opacity:.78}
+body .lp .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070b26 2%,#070b26b0 40%,#070b2610 80%)}
+body .lp .cv-txt{width:100%;padding:40px clamp(22px,5vw,64px) 64px}
+.hud{position:absolute;inset:18px;z-index:1;pointer-events:none;font:600 12px Inter,sans-serif;letter-spacing:1px;color:#fff}
+.hud i{position:absolute;width:34px;height:34px;border:0 solid #fff9}
+.hud i:nth-of-type(1){left:0;top:0;border-width:2px 0 0 2px}.hud i:nth-of-type(2){right:0;top:0;border-width:2px 2px 0 0}
+.hud i:nth-of-type(3){left:0;bottom:0;border-width:0 0 2px 2px}.hud i:nth-of-type(4){right:0;bottom:0;border-width:0 2px 2px 0}
+.hud .exif{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:22px;opacity:.85}
+.hud .af{position:absolute;left:var(--fx,70%);top:var(--fy,32%);width:76px;height:56px;margin:-28px 0 0 -38px;border:1.5px solid var(--gold);transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1)}
+.sec-h{font:800 clamp(26px,5vw,36px)/1.3 'Anek Bangla',sans-serif;margin:46px 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
+.steps div{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.steps div::before{content:counter(s,bengali);display:block;font:800 40px 'Anek Bangla',sans-serif;color:var(--gold)}
+.steps b{display:block;font-size:18px}.steps span{color:var(--mut);font-size:14px}
+.hof{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.hof figure{flex:0 0 min(280px,78vw);scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.hof img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;transition:transform .5s}
+.hof figure:hover img{transform:scale(1.05)}
+.hof figcaption{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(0deg,#070b26ee,transparent);pointer-events:none;font-size:13px;color:var(--mut)}
+.hof figcaption b{display:block;font-size:17px;color:#fff}
+@media(min-width:960px){
+  .lp .entry{max-width:760px;margin-left:auto;margin-right:auto}
+  .lp form#f{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .lp form#f>div{display:flex;flex-direction:column}
+  .lp form#f>.wide-f{grid-column:1/-1}
+}
+.drop.over{border-color:var(--gold)!important;background:#ffc83d14!important}
+.drop{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.drop small{color:var(--mut)}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.hud .exif{gap:12px;font-size:10px}}
+.lbx{position:fixed;inset:0;z-index:95;background:#03051af2;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lbx img{max-width:100%;max-height:100%;border-radius:12px}
+
+/* admin: dark console */
+body:has(.ad){--p:#ffc83d;--mut:#a9beea;background:#070b26;color:var(--ink)}
+.ad :is(.ad-card,.stat,.jc,.ad-tabs,.pd){background:#101740;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.ad :is(.stat small,.muted,.jc .in p,.prog,.ad-brand small,.pd .empty,.lb small){color:var(--mut)}
+.ad :is(input,select),.mb input,.vw-i input{background:#0b1130;color:#fff;border:1.5px solid var(--line);color-scheme:dark}
+.ad .ghost,.mb .ghost{background:#ffffff10;color:var(--ink);border-color:var(--line)}
+.ad .ad-tabs button{color:var(--mut)}
+.ad .ad-tabs button.on,.ad .fchips button.on{background:var(--gold);color:#150c33;box-shadow:none}
+.ad .go{background:var(--gold);color:#150c33}
+.ad :is(.tlw div,.lb){background:#ffffff0d}.ad .tlw .today{background:var(--gold);color:#150c33}
+.ad .lb.first{background:#ffc83d22}.ad .bar{background:#ffffff14}
+.ad .dock{background:#0b1130ee;border-top:1px solid var(--line)}
+.ad .prev{background:#ffffff10}.ad .st.wait{color:#9db4ff}
+.mb{background:#101740;color:var(--ink);border:1px solid var(--line)}.mb p{color:var(--mut)}
+.ro{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700}
+.vr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);word-break:break-all}
+@media(min-width:960px){
+  .ad{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 20px;max-width:1280px;align-content:start}
+  .ad-top{grid-column:1/-1}
+  .ad-tabs{flex-direction:column;align-self:start;top:16px}
+  .ad-tabs button{flex:none;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.hud .af,.hof img{transition:none}}
+.ad.rom :is([data-act="auto"],[data-act="reset"],[data-act="ann"],[data-act="hide"],[data-act="finalize"],[data-act="del"],[data-act="spot"],[data-act="rank"],.dock){display:none!important}
+.ad .fchips button:not(.on),.ad .jc .row button:not(.gold):not(.del){background:#ffffff14;color:var(--ink);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -474,7 +538,7 @@ body::before{background:radial-gradient(900px 600px at 82% -4%,#2447e6aa,transpa
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,getDocs,serverTimestamp,onSnapshot}
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,orderBy,limit,getDocs,serverTimestamp,onSnapshot}
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -498,9 +562,9 @@ const firebaseApp=initializeApp(firebaseConfig);
 const db=getFirestore(firebaseApp), auth=getAuth(firebaseApp);
 const $=s=>document.querySelector(s), app=$("#app");
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
-const MON=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const MON=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const DAY=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
-const GL={science:"বিজ্ঞান",business:"ব্যবসায় শিক্ষা",humanities:"মানবিক"};
+const GL={science:"বিজ্ঞান",business:"ব্যবসায় শিক্ষা",humanities:"মানবিক"};
 const SECS={science:["A","B","C","D","E","F","G"],business:["A","B"],humanities:["A","B"]};
 // Roll range: science proti section 150 ta (A=1-150, B=151-300 ... G=901-1050); business/humanities A=1-150, B=151-250
 const RANGE=(g,s)=>{const i="ABCDEFG".indexOf(s);
@@ -610,6 +674,7 @@ async function landing(){
  
   <header class="lp-nav"><div class="lp-nav-in">${ICON}<nav class="lp-links" aria-label="প্রধান নেভিগেশন"><a href="#week">এই সপ্তাহ</a><a href="#f">ছবি জমা</a><a href="#/board">মাসের সেরা</a></nav><img class="crest" src="dc-logo.png" alt="Dhaka College"></div></header>
   <div class="cover"><img class="cv-img" src="dc pukur.jpg" alt="" onerror="this.remove()">
+    <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="af"></b><div class="exif"><span>f/1.8</span><span>1/500</span><span>ISO 100</span></div></div>
     <div class="cv-top">${ICON}<img class="crest" src="dc-logo.png" alt="Dhaka College" onerror="this.style.visibility='hidden'"></div>
     <div class="cv-txt">
       <div class="eyebrow">DCPC WEEKLY CONTEST</div>
@@ -621,7 +686,7 @@ async function landing(){
   <div class="range">এই সপ্তাহ: ${fmt(w.start)} – ${fmt(w.end)}</div>
 
   <div class="film" id="week"><div class="reel" id="reel">${tl}</div></div><div class="fi" id="fi"></div>
-  ${ann?`<div class="stage-card"><h2> এবারের বিজয়ী ঘোষণা!</h2><p>কার্ডে ট্যাপ করো বা নিচের বাটনে চাপ দাও</p>
+  ${ann?`<div class="stage-card"><h2> এবারের বিজয়ী ঘোষণা!</h2><p>কার্ডে ট্যাপ করো বা নিচের বাটনে চাপ দাও</p>
     <div class="slots" id="slots"></div>
     <button class="full gold" id="rv">কে জিতল? চলো একসাথে রিভিল করি!</button></div>`:""}
   ${!closed?`<div class="tmcap">${notStarted?" কন্টেস্ট শুরু হতে বাকি":" ছবি জমা শেষ হতে বাকি"}</div><div class="timer" id="tm"><div><b id="td">০</b><small>দিন</small></div><div><b id="th">০</b><small>ঘণ্টা</small></div><div><b id="tmn">০</b><small>মিনিট</small></div><div><b id="ts">০</b><small>সেকেন্ড</small></div></div>`:""}
@@ -631,29 +696,35 @@ async function landing(){
     <div class="vf-mid">${!notStarted&&left===0?`<div class="vf-today">আজই<br>শেষ দিন!</div>`:`<div class="vf-num"><b>${bn(notStarted?toStart:left)}</b><span>দিন বাকি</span></div>`}</div>
     ${notStarted?"":`<div class="vf-bar">${[3,2,1,0].map(n=>`<em class="${n===left?"on":""}"><u></u>${n===0?"আজ":bn(n)}</em>`).join("")}</div>`}
     <div class="vf-cap">${notStarted?"কন্টেস্ট শুরু হতে মাত্র বাকি...":"ছবি জমা দিতে মাত্র বাকি..."}</div></div>`:""}
-  <div class="card">
-  ${notStarted?`<div class="closed"> কন্টেস্ট এখনো শুরু হয়নি। ${fmt(w.start)} থেকে ছবি জমা দেওয়া যাবে।</div>`:closed?`<div class="closed"> এই সপ্তাহের সাবমিশন পর্ব শেষ। জাজমেন্ট চলছে! শনিবার নতুন Contest শুরু হবে।</div>`:`
+  <h2 class="sec-h">কীভাবে অংশ নেবে</h2>
+  <div class="steps"><div><b>ছবি তোলো</b><span>নিজের তোলা সেরা ফ্রেমটা বেছে নাও</span></div><div><b>জমা দাও</b><span>${fmt(w.close)} পর্যন্ত, সপ্তাহে একটি ছবি</span></div><div><b>ফলাফল দেখো</b><span>বিজয়ী ঘোষণা হবে এই সাইটেই</span></div></div>
+  <h2 class="sec-h">তোমার ফ্রেম</h2>
+  <div class="card entry">
+  ${notStarted?`<div class="closed"> কন্টেস্ট এখনো শুরু হয়নি। ${fmt(w.start)} থেকে ছবি জমা দেওয়া যাবে।</div>`:closed?`<div class="closed"> এই সপ্তাহের সাবমিশন পর্ব শেষ। জাজমেন্ট চলছে! শনিবার নতুন Contest শুরু হবে।</div>`:`
   <form id="f">
-    <label>নাম</label><input id="name" required maxlength="50" placeholder="তোমার পুরো নাম">
-    <label>রোল নম্বর</label><input id="roll" required maxlength="12" inputmode="numeric" placeholder="যেমন : ০০৪">
-    <label>ফোন নম্বর</label><input id="phone" required maxlength="11" inputmode="numeric" placeholder="01XXXXXXXXX">
-    <label>Gmail</label><input id="email" type="email" required maxlength="70" placeholder="yourname@gmail.com">
+    <div><label for="name">নাম</label><input id="name" required maxlength="50" placeholder="তোমার পুরো নাম"></div>
+    <div><label for="roll">রোল নম্বর</label><input id="roll" required maxlength="12" inputmode="numeric" placeholder="যেমন : ০০৪"></div>
+    <div><label for="phone">ফোন নম্বর</label><input id="phone" required maxlength="11" inputmode="numeric" placeholder="01XXXXXXXXX"></div>
+    <div><label for="email">Gmail</label><input id="email" type="email" required maxlength="70" placeholder="yourname@gmail.com"></div>
+    <div class="wide-f">
     <label>বিভাগ</label>
     <div class="chips" id="grp">
       <button type="button" class="chip" data-g="science"> বিজ্ঞান</button>
-      <button type="button" class="chip" data-g="business"> ব্যবসায় শিক্ষা</button>
+      <button type="button" class="chip" data-g="business"> ব্যবসায় শিক্ষা</button>
       <button type="button" class="chip" data-g="humanities"> মানবিক</button>
     </div>
     <div id="secWrap" class="hidden"><label>সেকশন</label><div class="chips" id="sec"></div></div>
     <div class="hint" id="rh"></div>
     <label>তোমার সেরা ছবি</label>
-    <div class="drop" id="drop"><span>📸 ছবি সিলেক্ট করতে ট্যাপ করো</span></div>
+    <div class="drop" id="drop" tabindex="0" role="button"><span>📸 ছবি টেনে আনো বা ট্যাপ করো</span><small>JPG / PNG</small></div>
     <input type="file" id="file" accept="image/*" class="hidden">
     <label>ক্যাপশন (ঐচ্ছিক)</label><textarea id="cap" rows="2" maxlength="200"></textarea>
     <button class="full" id="go">জমা দাও</button>
     <div class="msg" id="msg"></div>
+    </div>
   </form>`}
   </div>
+  <section id="hofw" hidden><h2 class="sec-h">আগের বিজয়ী ফ্রেম</h2><div class="hof" id="hof"></div></section>
   <div class="social"><span>আমাদের সাথে যুক্ত হতে পারো এখানে</span>
     <div class="sl">
       <a class="fb" href="https://www.facebook.com/dcpc.official" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8s-1.4-.3-2.8-.3c-2.9 0-4.6 1.7-4.6 4.8v2.2H6.7v3.3h2.8V22h4z"/></svg>Facebook</a>
@@ -662,6 +733,10 @@ async function landing(){
 <small>© Dhaka College Photography Club<br> সার্বিক তত্ত্বাবধানে- আবরার হাসান সানিম  </small></div></div>${nav("h")}`;
 
   reveals();
+  getDocs(query(collection(db,"winners"),orderBy("weekId","desc"),limit(12))).then(q=>{
+    const h=$("#hof");if(!h||q.empty)return;
+    h.innerHTML=q.docs.map(d=>d.data()).map(x=>`<figure><img loading="lazy" src="${esc(x.url)}" data-lb alt="${esc(x.name)} এর ছবি"><figcaption><b>${esc(x.name)}</b>${fmt(x.weekId)} এর সপ্তাহ • ${bn(x.rank)} নম্বর স্থান</figcaption></figure>`).join("");
+    $("#hofw").hidden=false}).catch(()=>{});
   if(!closed){
         const t=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));
       $("#td").textContent=bn(Math.floor(s/86400));$("#th").textContent=bn(Math.floor(s%86400/3600));
@@ -672,7 +747,7 @@ async function landing(){
   const reel=$("#reel"),fi=$("#fi"),frs=[...reel.children];
   // prothom din ajke na hole "ajke" likha thakbe na
   frs.forEach((f,i)=>{const s=iso(addDays(parse(w.start),i));
-    if(i===0&&s!==todayIso)f.dataset.info=s>todayIso?` ${fmt(s)} থেকে কন্টেস্ট শুরু! `:" এই সপ্তাহের কন্টেস্ট এই দিন থেকেই শুরু হয়েছিল।"});
+    if(i===0&&s!==todayIso)f.dataset.info=s>todayIso?` ${fmt(s)} থেকে কন্টেস্ট শুরু! `:" এই সপ্তাহের কন্টেস্ট এই দিন থেকেই শুরু হয়েছিল।"});
   const pick=(f,fl)=>{frs.forEach(x=>x.classList.remove("sel"));f.classList.add("sel");fi.textContent=f.dataset.info;if(fl)flash()};
   const nowF=frs.find(f=>f.classList.contains("now"));
   if(nowF)pick(nowF,false);
@@ -697,8 +772,16 @@ async function landing(){
       h.classList.remove("show");void h.offsetWidth;h.classList.add("show")});
   });
   drop.onclick=()=>file.click();
-  file.onchange=async()=>{const f=file.files[0];if(!f)return;
-    blob=await compress(f);drop.innerHTML=`<img src="${URL.createObjectURL(blob)}">`};
+  const take=async f=>{if(!f)return;
+    if(!f.type.startsWith("image/")){const m=$("#msg");m.className="msg err";m.textContent="শুধু ছবি দাও";return}
+    try{blob=await compress(f)}catch(e){blob=null;const m=$("#msg");m.className="msg err";m.textContent="ছবিটা পড়া যায়নি, JPG বা PNG দাও";return}
+    $("#msg").className="msg";
+    drop.innerHTML=`<img src="${URL.createObjectURL(blob)}" alt="বাছাই করা ছবি"><small>${bn(Math.round(blob.size/1024))} KB • বদলাতে ট্যাপ করো</small>`};
+  file.onchange=()=>take(file.files[0]);
+  drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}};
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
+  drop.ondragleave=()=>drop.classList.remove("over");
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");take(e.dataTransfer.files[0])};
   $("#f").onsubmit=async e=>{e.preventDefault();
     const m=$("#msg"),b=$("#go");m.className="msg";
     const bad=t=>{m.className="msg err";m.textContent=t};
@@ -710,6 +793,7 @@ async function landing(){
     if(!/^[^@\s]+@gmail\.com$/.test(email))return bad("সঠিক Gmail দাও (যেমন: name@gmail.com)");
     if(!grp)return bad("তোমার বিভাগ সিলেক্ট করো");
     if(!sec)return bad("তোমার সেকশন সিলেক্ট করো");
+    if(!blob)return bad("একটা ছবি সিলেক্ট করো");
     const [lo,hi]=RANGE(grp,sec);
     if(+roll<lo||+roll>hi)return bad(`${GL[grp]} ${sec} সেকশনের রোল ${bn(lo)}–${bn(hi)} এর মধ্যে হতে হবে`);
     b.disabled=true;b.textContent="আপলোড হচ্ছে...";
@@ -720,19 +804,19 @@ async function landing(){
       $("#f").reset();blob=null;grp="";sec="";
       document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));secWrap.classList.add("hidden");$("#rh").classList.remove("show");
       drop.innerHTML="<span>ছবি সিলেক্ট করতে ট্যাপ করো</span>";
-      m.className="msg ok";m.textContent="ছবি জমা হয়েছে। শুভকামনা তোমার জন্য...";
+      m.className="msg ok";m.textContent="ছবি জমা হয়েছে। শুভকামনা তোমার জন্য...";
     }catch(err){m.className="msg err";
-      m.textContent=String(err.code||err).includes("permission")?"এই রোল দিয়ে এই সপ্তাহে ইতিমধ্যে ছবি জমা দেওয়া হয়েছে, অথবা জমা দেওয়ার সময় শেষ।":"কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করো।"}
+      m.textContent=String(err.code||err).includes("permission")?"এই রোল দিয়ে এই সপ্তাহে ইতিমধ্যে ছবি জমা দেওয়া হয়েছে, অথবা জমা দেওয়ার সময় শেষ।":"কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করো।"}
     b.disabled=false;b.textContent="জমা দাও"};
 }
 
 /* interactive winner reveal: 3rd -> 2nd -> 1st */
 function reveal(winners){
-  const order=[...winners].sort((a,b)=>b.rank-a.rank), medal={1:"🥇",2:"🥈",3:"🥉"}, label={1:"১ম স্থান",2:"২য় স্থান",3:"৩য় স্থান"};
+  const order=[...winners].sort((a,b)=>b.rank-a.rank), medal={1:"🥇",2:"🥈",3:"🥉"}, label={1:"১ম স্থান",2:"২য় স্থান",3:"৩য় স্থান"};
   const box=$("#slots"),btn=$("#rv");let i=0,busy=false;
   box.innerHTML=order.map((x,k)=>`<div class="slot r${x.rank}" data-k="${k}"><div class="in">
     <div class="face front"><div class="q">❓</div>${label[x.rank]||""}</div>
-    <div class="face back"><img src="${esc(x.url)}" onclick="event.stopPropagation();window.open(this.src)"><div class="t"><span class="rk">${medal[x.rank]||""}</span><b>${esc(x.name)}</b><span>রোল ${esc(x.roll)} ${x.group?"• "+(GL[x.group]||"")+" "+esc(x.section||""):""}</span>${x.caption?`<br><span>${esc(x.caption)}</span>`:""}</div></div></div></div>`).join("");
+    <div class="face back"><img src="${esc(x.url)}" data-lb><div class="t"><span class="rk">${medal[x.rank]||""}</span><b>${esc(x.name)}</b><span>রোল ${esc(x.roll)} ${x.group?"• "+(GL[x.group]||"")+" "+esc(x.section||""):""}</span>${x.caption?`<br><span>${esc(x.caption)}</span>`:""}</div></div></div></div>`).join("");
   const next=()=>{
     if(busy||i>=order.length)return;busy=true;
     const slot=box.children[i],x=order[i];
@@ -742,44 +826,41 @@ function reveal(winners){
       else{clearInterval(iv);c.remove();flash();slot.classList.add("open");
         confetti(x.rank===1?320:120,x.rank===1);
         i++;busy=false;
-        btn.textContent=i>=order.length?" অভিনন্দন সবাইকে!":(order[i].rank===1?"👑 এবার চ্যাম্পিয়ন!":"পরের জন কে?");
+        btn.textContent=i>=order.length?" অভিনন্দন সবাইকে!":(order[i].rank===1?"👑 এবার চ্যাম্পিয়ন!":"পরের জন কে?");
         if(i>=order.length)btn.disabled=true}},800);
   };
   btn.onclick=next;
-  box.onclick=e=>{const s=e.target.closest(".slot");if(s&&+s.dataset.k===i)next()};
+  box.onclick=e=>{if(e.target.closest("[data-lb]"))return;const s=e.target.closest(".slot");if(s&&+s.dataset.k===i)next()};
 }
 
 /* ---------- ADMIN ---------- */
 function login(msg=""){
-  app.innerHTML=`<div class="wrap"><div class="card"><h2 style="color:var(--p)">Admin Login</h2>
+  app.innerHTML=`<div class="wrap"><div class="card"><h2 style="color:var(--p)">DCPC Panel Login</h2>
   <label>Email</label><input id="em" type="email"><label>Password</label><input id="pw" type="password">
   <button class="full" id="li">Login</button><div class="msg ${msg?"err":""}">${msg}</div></div></div>`;
   $("#li").onclick=async()=>{
     try{
-      const credential=await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value);
-      if(credential.user.email!==ADMIN_EMAIL){
-        await signOut(auth);
-        login("এই ইমেইলটি Admin account নয়।");
-      }
+      await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value);
     }catch(e){login("Login failed. Email অথবা password পরীক্ষা করো।")}
   };
 }
 
 async function admin(){
   clearInterval(tick);
+  const RO=role!=="admin";
   const w=await getWeek();
   const S={tab:"dash",view:w.start,list:[],g:"all",sec:"all",q:"",sort:"score",anon:false,month:iso(new Date()).slice(0,7),w,champ:null};
   const MEDAL=["","🥇","🥈","🥉"];
-  app.innerHTML=`<div class="ad">
+  app.innerHTML=`<div class="ad${RO?" rom":""}">
     <header class="ad-top">
-      <div class="ad-brand">${ICON}<div><b>DCPC Admin</b><small>Weekly Photo Contest</small></div></div>
+      <div class="ad-brand">${ICON}<div><b>${RO?"DCPC Viewer":"DCPC Admin"}</b><small>Weekly Photo Contest</small></div>${RO?'<span class="ro">শুধু দেখা</span>':""}</div>
       <div class="ad-act"><button class="ghost" id="seeSite">🌐 সাইট দেখো</button><button class="ghost" id="out">⎋ Logout</button></div>
     </header>
     <nav class="ad-tabs" id="tabs">
       <button data-t="dash" class="on"> ড্যাশবোর্ড</button>
-      <button data-t="judge">Judgement</button>
+      <button data-t="judge">${RO?"ছবিগুলো":"Judgement"}</button>
       <button data-t="month"> মাসের সেরা</button>
-      <button data-t="set"> সেটিংস</button>
+      ${RO?"":'<button data-t="set"> সেটিংস</button>'}
     </nav>
     <main id="pane"></main>
   </div><div id="toasts"></div><div id="modal"></div>`;
@@ -792,7 +873,7 @@ async function admin(){
     $("#mn").onclick=()=>{m.innerHTML="";res(false)};$("#my").onclick=()=>{m.innerHTML="";res(true)}});
   const who=x=>S.anon?"Hide Name":`${esc(x.name)} • Roll ${esc(x.roll)}`;
   const status=()=>{const t=iso(new Date()),W=S.w;
-    if(t<W.start)return {k:"wait",t:" শুরু হয়নি এখনো "};
+    if(t<W.start)return {k:"wait",t:" শুরু হয়নি এখনো "};
     if(t>W.close)return {k:"judge",t:"Submission পর্ব শেষ "};
     return {k:"open",t:"জমা চলছে"}};
   async function load(){const s=await getDocs(query(collection(db,"submissions"),where("weekId","==",S.view)));
@@ -829,25 +910,25 @@ async function admin(){
     const rec=[...L].sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).slice(0,10);
     return `<div class="stats">
       <div class="stat"><small>সাবমিশন (${fmt(S.view)} এর সপ্তাহ)</small><b data-n="${tot}">${bn(tot)}</b></div>
-      <div class="stat"><small>স্কোর দেওয়া হয়েছে</small><b>${bn(sc)}<i> / ${bn(tot)}</i></b><div class="bar"><u style="width:${tot?sc/tot*100:0}%"></u></div></div>
+      <div class="stat"><small>স্কোর দেওয়া হয়েছে</small><b>${bn(sc)}<i> / ${bn(tot)}</i></b><div class="bar"><u style="width:${tot?sc/tot*100:0}%"></u></div></div>
       <div class="stat"><small>অবস্থা</small><b class="st ${st.k}">${st.t}</b></div>
-      <div class="stat"><small>সাবমিশন শেষ হওয়ার</small><b class="st">${left>0?bn(left)+" দিন বাকি":left===0?"আজই শেষ":"শেষ হয়েছে"}</b></div>
+      <div class="stat"><small>সাবমিশন শেষ হওয়ার</small><b class="st">${left>0?bn(left)+" দিন বাকি":left===0?"আজই শেষ":"শেষ হয়েছে"}</b></div>
     </div>
     <div class="ad-card"><h3> চলমান সপ্তাহ: ${fmt(S.w.start)} – ${fmt(S.w.end)}</h3><div class="tlw">${tl}</div></div>
-    <div class="ad-card"><h3> বিভাগ অনুযায়ী</h3>${Object.entries(byG).map(([g,n])=>`<div class="bg"><span class="bd ${g}">${GL[g]}</span><div class="bar"><u class="${g}" style="width:${n/mx*100}%"></u></div><b>${bn(n)}</b></div>`).join("")}</div>
+    <div class="ad-card"><h3> বিভাগ অনুযায়ী</h3>${Object.entries(byG).map(([g,n])=>`<div class="bg"><span class="bd ${g}">${GL[g]}</span><div class="bar"><u class="${g}" style="width:${n/mx*100}%"></u></div><b>${bn(n)}</b></div>`).join("")}</div>
     <div class="ad-card"><h3> সাম্প্রতিক সাবমিশন</h3>${rec.length?`<div class="recent">${rec.map(x=>`<img src="${esc(x.url)}" data-act="open" data-id="${x.id}">`).join("")}</div>`:`<div class="none">এখনো কোনো সাবমিশন আসেনি</div>`}</div>
-    <button class="go" data-act="go" data-t="judge">Go to judgement</button>`};
+    <button class="go" data-act="go" data-t="judge">${RO?"সব ছবি দেখো":"Go to judgement"}</button>`};
 
   /* ---------- judging ---------- */
-  const card=(x,i)=>`<div class="jc ${x.rank?"w":""}" draggable="true" data-id="${x.id}">
+  const card=(x,i)=>`<div class="jc ${x.rank?"w":""}" draggable="${!RO}" data-id="${x.id}">
     <div class="im"><img draggable="false" loading="lazy" src="${esc(x.url)}" data-act="open" data-id="${x.id}">${x.rank?`<span class="rk">${MEDAL[x.rank]}</span>`:""}<span class="no">#${bn(i+1)}</span></div>
     <div class="in"><b>${who(x)}</b> ${S.anon?"":badge(x)}<p>${esc(x.caption||"")}</p>
-      <div class="scr"><input type="range" min="0" max="100" step="1" value="${x.score??0}" data-sl="${x.id}"><input type="number" min="0" max="100" step="0.5" value="${x.score??""}" placeholder="—" data-sc="${x.id}"></div>
-      <div class="row">${[1,2,3].map(r=>`<button class="${x.rank===r?"gold":""}" data-act="rank" data-id="${x.id}" data-r="${r}">${MEDAL[r]}</button>`).join("")}<button class="ghost" data-act="rank" data-id="${x.id}" data-r="0">✕</button><button class="del" data-act="del" data-id="${x.id}">🗑</button></div>
+      ${RO?`<b>${x.score!=null?bn(x.score)+" নম্বর":"স্কোর দেওয়া হয়নি"}</b>`:`      <div class="scr"><input type="range" min="0" max="100" step="1" value="${x.score??0}" data-sl="${x.id}"><input type="number" min="0" max="100" step="0.5" value="${x.score??""}" placeholder="—" data-sc="${x.id}"></div>
+      <div class="row">${[1,2,3].map(r=>`<button class="${x.rank===r?"gold":""}" data-act="rank" data-id="${x.id}" data-r="${r}">${MEDAL[r]}</button>`).join("")}<button class="ghost" data-act="rank" data-id="${x.id}" data-r="0">✕</button><button class="del" data-act="del" data-id="${x.id}">🗑</button></div>`}
     </div></div>`;
   const gridHtml=L=>L.length?L.map(card).join(""):`<div class="none">কোনো সাবমিশন নেই</div>`;
   const podium=()=>[2,1,3].map(r=>{const x=S.list.find(i=>i.rank===r);
-    return `<div class="pd r${r}" data-slot="${r}">${x?`<img src="${esc(x.url)}" data-act="open" data-id="${x.id}"><div class="pt"><span>${MEDAL[r]}</span><b>${who(x)}</b><small>${x.score!=null?bn(x.score)+" নম্বর":""}</small></div><button class="x" data-act="rank" data-id="${x.id}" data-r="0">✕</button>`:`<div class="empty"><span>${MEDAL[r]}</span><small>এখানে ছবি টেনে আনো</small></div>`}</div>`}).join("");
+    return `<div class="pd r${r}" data-slot="${r}">${x?`<img src="${esc(x.url)}" data-act="open" data-id="${x.id}"><div class="pt"><span>${MEDAL[r]}</span><b>${who(x)}</b><small>${x.score!=null?bn(x.score)+" নম্বর":""}</small></div>${RO?"":`<button class="x" data-act="rank" data-id="${x.id}" data-r="0">✕</button>`}`:`<div class="empty"><span>${MEDAL[r]}</span><small>${RO?"এখনো বাছাই হয়নি":"এখানে ছবি টেনে আনো"}</small></div>`}</div>`}).join("");
   const progHtml=()=>{const tot=S.list.length,sc=S.list.filter(x=>x.score!=null).length;
     return `<span>স্কোর: ${bn(sc)}/${bn(tot)}</span><div class="bar"><u style="width:${tot?sc/tot*100:0}%"></u></div><span>${bn(flt().length)}টি দেখানো হচ্ছে</span>`};
   function drawJudge(){
@@ -858,7 +939,7 @@ async function admin(){
       <button class="ghost" data-act="anon">${S.anon?"Show name":"Hide name"}</button>
     </div>
     <div class="tool">
-      <div class="fchips">${[["all","সব"],["science","বিজ্ঞান"],["business","ব্যবসায়"],["humanities","মানবিক"]].map(([g,t])=>`<button class="${S.g===g?"on":""}" data-act="g" data-g="${g}">${t}</button>`).join("")}</div>
+      <div class="fchips">${[["all","সব"],["science","বিজ্ঞান"],["business","ব্যবসায়"],["humanities","মানবিক"]].map(([g,t])=>`<button class="${S.g===g?"on":""}" data-act="g" data-g="${g}">${t}</button>`).join("")}</div>
       <select id="sec"><option value="all">সব সেকশন</option>${secs.map(s=>`<option ${S.sec===s?"selected":""}>${s}</option>`).join("")}</select>
       <select id="sort"><option value="score" ${S.sort==="score"?"selected":""}>স্কোর ↓</option><option value="new" ${S.sort==="new"?"selected":""}>নতুন আগে</option><option value="roll" ${S.sort==="roll"?"selected":""}>রোল ↑</option></select>
       <input id="q" placeholder="name or roll" value="${esc(S.q)}">
@@ -866,38 +947,40 @@ async function admin(){
     <div class="prog" id="prog">${progHtml()}</div>
     <div class="podium">${podium()}</div>
     <div class="jgrid" id="grid">${gridHtml(flt())}</div>
-    <div class="dock">
+    ${RO?"":`<div class="dock">
       <button class="ghost" data-act="auto">Top 3 from score</button>
       <button class="ghost" data-act="reset">Rank reset</button>
       <button class="gold" data-act="ann">Live the announcement</button>
       <button class="ghost" data-act="hide">Remove announcement</button>
       <button class="del" data-act="finalize"> Finalize</button>
-    </div>`}
+    </div>`}`}
   async function setRank(id,r){
+    if(RO)return;
     const x=S.list.find(i=>i.id===id);if(!x)return;
     try{
       if(r>0)for(const o of S.list)if(o.rank===r&&o.id!==id){o.rank=0;await updateDoc(doc(db,"submissions",o.id),{rank:0,winner:false})}
       x.rank=r;await updateDoc(doc(db,"submissions",id),{rank:r,winner:r>0});
-    }catch(err){return toast("Save হয়নি: "+(err.code||err.message),false)}
+    }catch(err){return toast("Save হয়নি: "+(err.code||err.message),false)}
     if(S.tab==="judge")drawJudge();
-    if(r>0)toast(`${MEDAL[r]} বসানো হয়েছে`)}
+    if(r>0)toast(`${MEDAL[r]} বসানো হয়েছে`)}
   async function saveScore(id,v){
+    if(RO)return;
     const x=S.list.find(i=>i.id===id);if(!x)return;
     const n=v===""?null:Math.max(0,Math.min(100,+v));
     try{await updateDoc(doc(db,"submissions",id),{score:n});x.score=n;
       const a=pane.querySelector(`[data-sc="${id}"]`);if(a)a.value=n??"";
       const b=pane.querySelector(`[data-sl="${id}"]`);if(b)b.value=n??0;
       const p=$("#prog");if(p)p.innerHTML=progHtml();
-    }catch(err){toast("Save হয়নি: "+(err.code||err.message),false)}}
+    }catch(err){toast("Save হয়নি: "+(err.code||err.message),false)}}
   async function autoTop(){
     const sc=[...S.list].filter(x=>(x.score||0)>0).sort((a,b)=>b.score-a.score);
     if(!sc.length)return toast("আগে ছবিগুলোতে স্কোর দাও",false);
     const top=sc.slice(0,3).map(x=>x.id);
     for(const x of S.list){const r=top.indexOf(x.id)+1;if((x.rank||0)!==r){x.rank=r;await updateDoc(doc(db,"submissions",x.id),{rank:r,winner:r>0})}}
-    drawJudge();toast("Top 3 বাছাই হয়েছে  (দরকার হলে টেনে বদলাও)")}
+    drawJudge();toast("Top 3 বাছাই হয়েছে  (দরকার হলে টেনে বদলাও)")}
   async function resetRanks(){
     for(const x of S.list)if(x.rank>0){x.rank=0;await updateDoc(doc(db,"submissions",x.id),{rank:0,winner:false})}
-    drawJudge();toast("র‍্যাংক রিসেট হয়েছে")}
+    drawJudge();toast("র‍্যাংক রিসেট হয়েছে")}
   async function announce(){
     const ws=S.list.filter(x=>x.rank>0).map(x=>({rank:x.rank,name:x.name,roll:x.roll,group:x.group||"",section:x.section||"",url:x.url,caption:x.caption||""}));
     if(!ws.length)return toast("আগে কমপক্ষে একজনকে 🥇/🥈/🥉 দাও",false);
@@ -909,7 +992,7 @@ async function admin(){
     if(!await ask("Finalize করবে?",`${bn(top.length)} জন রাখা হবে, বাকি ${bn(S.list.length-top.length)}টি ছবি মুছে যাবে। এটা ফেরানো যাবে না।`,"হ্যাঁ, Finalize"))return;
     for(const x of top)await setDoc(doc(db,"winners",`${S.view}_${x.rank}`),{weekId:S.view,month:S.view.slice(0,7),rank:x.rank,points:POINTS[x.rank]||0,name:x.name,roll:x.roll,group:x.group||"",section:x.section||"",url:x.url,caption:x.caption||"",score:x.score||0});
     for(const x of S.list)if(!(x.rank>0))await deleteDoc(doc(db,"submissions",x.id));
-    await load();await draw();toast("Finalize হয়েছে ✅ পয়েন্ট যোগ হয়েছে");confetti(160)}
+    await load();await draw();toast("Finalize হয়েছে ✅ পয়েন্ট যোগ হয়েছে");confetti(160)}
 
   /* ---------- full-screen viewer (← → 1 2 3 0 Esc) ---------- */
   let vl=[],vi=0;
@@ -928,12 +1011,12 @@ async function admin(){
     $("#modal").innerHTML=`<div class="vw"><button class="vw-x ghost" data-v="close">✕</button><button class="vw-n l" data-v="prev">‹</button><button class="vw-n r" data-v="next">›</button>
       <img src="${esc(x.url)}" alt="">
       <div class="vw-i"><b>${who(x)}</b>${S.anon?"":badge(x)}<span>${bn(vi+1)}/${bn(vl.length)}</span>
-        ${S.anon?"":`<small style="display:block;margin-top:4px">📞 <a href="tel:${esc(x.phone||"")}" style="color:inherit">${esc(x.phone||"—")}</a> • ✉️ ${esc(x.email||"—")}</small>`}
-        <div class="scr"><input type="number" min="0" max="100" step="0.5" value="${x.score??""}" placeholder="নম্বর" data-vsc></div>
-        <div class="row">${[1,2,3].map(r=>`<button class="${x.rank===r?"gold":""}" data-v="rank" data-r="${r}">${MEDAL[r]}</button>`).join("")}<button class="ghost" data-v="rank" data-r="0">✕</button></div></div>
+        ${S.anon||RO?"":`<small style="display:block;margin-top:4px">📞 <a href="tel:${esc(x.phone||"")}" style="color:inherit">${esc(x.phone||"—")}</a> • ✉️ ${esc(x.email||"—")}</small>`}
+        ${RO?"":`<div class="scr"><input type="number" min="0" max="100" step="0.5" value="${x.score??""}" placeholder="নম্বর" data-vsc></div>
+        <div class="row">${[1,2,3].map(r=>`<button class="${x.rank===r?"gold":""}" data-v="rank" data-r="${r}">${MEDAL[r]}</button>`).join("")}<button class="ghost" data-v="rank" data-r="0">✕</button></div>`}</div>
       ${x.caption?`<div>${esc(x.caption)}</div>`:""}
-      <div class="vw-keys">← → নেভিগেট • 1/2/3 র‍্যাংক • 0 মুছো • Esc বন্ধ</div></div>`;
-    const inp=$("#modal [data-vsc]");inp.onchange=()=>saveScore(x.id,inp.value)}
+      <div class="vw-keys">← → নেভিগেট ${RO?"":"• 1/2/3 র‍্যাংক • 0 মুছো"} • Esc বন্ধ</div></div>`;
+    const inp=$("#modal [data-vsc]");if(inp)inp.onchange=()=>saveScore(x.id,inp.value)}
   $("#modal").onclick=async e=>{
     const b=e.target.closest("[data-v]");
     if(!b){if(e.target.classList.contains("vw"))closeVW();return}
@@ -957,12 +1040,12 @@ async function admin(){
       ${a.length?a.map((p,i)=>`<div class="lb ${i===0?"first":""}"><div class="rn">${i===0?"👑":bn(i+1)}</div>
         <div><b>${esc(p.name)}</b> • রোল ${esc(p.roll)} ${badge(p)}<br><small>🥇${bn(p.m[1])} 🥈${bn(p.m[2])} 🥉${bn(p.m[3])}</small>
         <div class="ph">${p.ph.sort((x,y)=>x.weekId.localeCompare(y.weekId)).map(x=>`<img src="${esc(x.url)}" data-act="zoom" data-u="${esc(x.url)}">`).join("")}</div></div>
-        <div class="pt">${bn(p.pts)}<small>পয়েন্ট</small></div></div>`).join("")+`<button class="go gold" data-act="spot">🎉 সেরা ফটোগ্রাফার ঘোষণা (Spotlight)</button>`
-      :`<div class="none">এই মাসে এখনো কোনো ফলাফল Finalize হয়নি।</div>`}</div>
+        <div class="pt">${bn(p.pts)}<small>পয়েন্ট</small></div></div>`).join("")+`<button class="go gold" data-act="spot">🎉 সেরা ফটোগ্রাফার ঘোষণা (Spotlight)</button>`
+      :`<div class="none">এই মাসে এখনো কোনো ফলাফল Finalize হয়নি।</div>`}</div>
       <div class="ad-card"><h3>📆 সপ্তাহ-ভিত্তিক ফলাফল</h3>${Object.keys(wk).sort().reverse().map(id=>`<div class="wrow"><b>${fmt(id)} এর সপ্তাহ</b><div class="ph2">${wk[id].sort((p,q)=>p.rank-q.rank).map(x=>`<figure><img src="${esc(x.url)}" data-act="zoom" data-u="${esc(x.url)}"><figcaption>${MEDAL[x.rank]} ${esc(x.name)}</figcaption></figure>`).join("")}</div></div>`).join("")||`<div class="none">কিছু নেই</div>`}</div>`}
   function spotlight(){
     const p=S.champ;if(!p)return;const x=[...p.ph].sort((a,b)=>a.rank-b.rank)[0];
-    $("#modal").innerHTML=`<div class="spot" data-v="close"><div style="font-size:60px">👑</div><h2>${esc(p.name)}</h2><div>রোল ${esc(p.roll)} • ${GL[p.group]||""} ${esc(p.section||"")} • ${bn(p.pts)} পয়েন্ট</div><img src="${esc(x.url)}"><small>যেকোনো জায়গায় ট্যাপ করে বন্ধ করো</small></div>`;
+    $("#modal").innerHTML=`<div class="spot" data-v="close"><div style="font-size:60px">👑</div><h2>${esc(p.name)}</h2><div>রোল ${esc(p.roll)} • ${GL[p.group]||""} ${esc(p.section||"")} • ${bn(p.pts)} পয়েন্ট</div><img src="${esc(x.url)}"><small>যেকোনো জায়গায় ট্যাপ করে বন্ধ করো</small></div>`;
     flash();confetti(360,true)}
 
   /* ---------- settings ---------- */
@@ -973,7 +1056,18 @@ async function admin(){
 
       <div class="prev" id="prev"></div>
       <div class="row"><button class="ghost" id="nx">➡️ পরের সপ্তাহের প্রিসেট</button><button id="sv">💾 Save ও লাইভ করো</button></div></div>
-      <div class="ad-card"><h3>ℹ️ পয়েন্ট</h3><p class="muted">🥇 ${bn(POINTS[1])} • 🥈 ${bn(POINTS[2])} • 🥉 ${bn(POINTS[3])} পয়েন্ট। বদলাতে চাইলে কোডের <b>POINTS</b> লাইন বদলাও।</p></div>`;
+      <div class="ad-card"><h3>ℹ️ পয়েন্ট</h3><p class="muted">🥇 ${bn(POINTS[1])} • 🥈 ${bn(POINTS[2])} • 🥉 ${bn(POINTS[3])} পয়েন্ট। বদলাতে চাইলে কোডের <b>POINTS</b> লাইন বদলাও।</p></div>`;
+    pane.insertAdjacentHTML("beforeend",`<div class="ad-card"><h3>👁 Viewer (শুধু দেখতে পারবে)</h3>
+      <p class="muted">আগে Firebase Console → Authentication থেকে user বানাও, তারপর সেই email এখানে যোগ করো।</p>
+      <div class="tool"><input id="ve" type="email" placeholder="viewer@gmail.com" style="flex:1"><button id="va">যোগ করো</button></div><div id="vl"></div></div>`);
+    const viewers=async()=>{try{const q=await getDocs(collection(db,"viewers"));
+      $("#vl").innerHTML=q.docs.map(d=>`<div class="vr"><span>${esc(d.id)}</span><button class="del" data-vd="${esc(d.id)}">সরাও</button></div>`).join("")||'<p class="muted">এখনো কোনো viewer নেই</p>';
+      $("#vl").querySelectorAll("[data-vd]").forEach(b=>b.onclick=async()=>{try{await deleteDoc(doc(db,"viewers",b.dataset.vd));toast("সরানো হয়েছে");viewers()}catch(e){toast("হয়নি: "+(e.code||e.message),false)}})
+    }catch(e){$("#vl").textContent="লোড হয়নি। নতুন rules Publish করেছ কিনা দেখো।"}};
+    $("#va").onclick=async()=>{const m=$("#ve").value.trim().toLowerCase();
+      if(!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(m))return toast("সঠিক email দাও",false);
+      try{await setDoc(doc(db,"viewers",m),{addedAt:serverTimestamp()});$("#ve").value="";toast("Viewer যোগ হয়েছে");viewers()}catch(e){toast("হয়নি: "+(e.code||e.message),false)}};
+    viewers();
     const prev=()=>{const s=$("#s").value,e=$("#e").value,c=$("#c").value,t=iso(new Date()),box=$("#prev");let m;
       if(!s||!e||!c)m="তিনটি তারিখই দাও";
       else if(!(s<=c&&c<=e))m="⚠️ ক্রম হতে হবে: শুরু ≤ জমার শেষ ≤ শেষ";
@@ -984,24 +1078,26 @@ async function admin(){
     $("#s").onchange=()=>{const s=$("#s").value;if(s){$("#e").value=iso(addDays(parse(s),6));$("#c").value=iso(addDays(parse(s),5))}prev()};
     $("#e").onchange=prev;$("#c").onchange=prev;prev();
     $("#nx").onclick=()=>{const ns=addDays(parse($("#e").value||W.end),1);
-      $("#s").value=iso(ns);$("#e").value=iso(addDays(ns,6));$("#c").value=iso(addDays(ns,5));prev();toast("পরের সপ্তাহের তারিখ বসানো হয়েছে, Save চাপো")};
+      $("#s").value=iso(ns);$("#e").value=iso(addDays(ns,6));$("#c").value=iso(addDays(ns,5));prev();toast("পরের সপ্তাহের তারিখ বসানো হয়েছে, Save চাপো")};
     $("#sv").onclick=async()=>{const s=$("#s").value,e=$("#e").value,c=$("#c").value;
       if(!s||!e||!c)return toast("তিনটি তারিখই দাও",false);
       if(!(s<=c&&c<=e))return toast("ক্রম হতে হবে: শুরু ≤ জমার শেষ ≤ শেষ",false);
       try{
         await setDoc(doc(db,"config","week"),{start:s,end:e,close:c,startAt:parse(s),endAt:addDays(parse(e),1),closeAt:addDays(parse(c),1)});
         S.w={...S.w,start:s,end:e,close:c};S.view=s;await load();
-        toast("Saved ✅ সাইটে লাইভ হয়ে গেছে");confetti(60);
-      }catch(err){toast("Save হয়নি: "+(err.code||err.message),false)}}}
+        toast("Saved ✅ সাইটে লাইভ হয়ে গেছে");confetti(60);
+      }catch(err){toast("Save হয়নি: "+(err.code||err.message),false)}}}
 
   /* ---------- events ---------- */
   pane.onclick=async e=>{
+    const wa=e.target.closest("[data-act]")?.dataset.act;
+    if(RO&&["rank","auto","reset","ann","hide","finalize","del","spot"].includes(wa))return;
     const b=e.target.closest("[data-act]");if(!b)return;
     const a=b.dataset.act,id=b.dataset.id;
     if(a==="open")return openVW(id);
     if(a==="zoom")return window.open(b.dataset.u);
     if(a==="rank")return setRank(id,+b.dataset.r);
-    if(a==="del"){if(await ask("ছবি মুছবে?","এই সাবমিশনটি চিরতরে মুছে যাবে।","মুছে ফেলো")){await deleteDoc(doc(db,"submissions",id));await load();await draw();toast("মুছে ফেলা হয়েছে")}return}
+    if(a==="del"){if(await ask("ছবি মুছবে?","এই সাবমিশনটি চিরতরে মুছে যাবে।","মুছে ফেলো")){await deleteDoc(doc(db,"submissions",id));await load();await draw();toast("মুছে ফেলা হয়েছে")}return}
     if(a==="g"){S.g=b.dataset.g;S.sec="all";return drawJudge()}
     if(a==="anon"){S.anon=!S.anon;return drawJudge()}
     if(a==="wk"){S.view=iso(addDays(parse(S.view),+b.dataset.d));await load();return drawJudge()}
@@ -1009,7 +1105,7 @@ async function admin(){
     if(a==="auto")return autoTop();
     if(a==="reset")return resetRanks();
     if(a==="ann")return announce();
-    if(a==="hide"){await deleteDoc(doc(db,"config","announce"));return toast("ঘোষণা সরানো হয়েছে")}
+    if(a==="hide"){await deleteDoc(doc(db,"config","announce"));return toast("ঘোষণা সরানো হয়েছে")}
     if(a==="finalize")return finalize();
     if(a==="go")return go(b.dataset.t);
     if(a==="spot")return spotlight()};
@@ -1033,17 +1129,32 @@ async function admin(){
   $("#out").onclick=()=>signOut(auth);
 
   pane.innerHTML='<div class="loading">লোড হচ্ছে…</div>';
-  try{await load()}catch(err){toast("লোড হয়নি: "+(err.code||err.message),false)}
+  try{await load()}catch(err){toast("লোড হয়নি: "+(err.code||err.message),false)}
   go("dash");
 }
+/* ---------- UI helpers ---------- */
+document.body.insertAdjacentHTML("beforeend",'<div id="prog-top"></div>');
+addEventListener("scroll",()=>{const h=document.documentElement;$("#prog-top").style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`},{passive:true});
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".cover");if(!c)return;const r=c.getBoundingClientRect();
+  c.style.setProperty("--fx",(e.clientX-r.left-18)+"px");c.style.setProperty("--fy",(e.clientY-r.top-18)+"px")});
+document.addEventListener("click",e=>{
+  // #week / #f hash router-ke trigger korbe na, shudhu scroll
+  const a=e.target.closest('a[href="#week"],a[href="#f"]');
+  if(a){e.preventDefault();const t=document.querySelector(a.getAttribute("href"))||document.querySelector(".entry");t&&t.scrollIntoView({behavior:"smooth"});return}
+  const img=e.target.closest("[data-lb]");
+  if(img){const d=document.createElement("div");d.className="lbx";const i=new Image();i.src=img.src;i.alt=img.alt;d.appendChild(i);d.onclick=()=>d.remove();document.body.appendChild(d)}
+});
+addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector(".lbx")?.remove()});
+
 /* ---------- ROUTER ---------- */
-let user=null,ready=false;
-onAuthStateChanged(auth,u=>{
-  if(u && u.email!==ADMIN_EMAIL){
-    user=null;
-    signOut(auth);
-  }else{
-    user=u;
+let user=null,ready=false,role=null,denied="";
+onAuthStateChanged(auth,async u=>{
+  user=null;role=null;
+  if(u){
+    if(u.email===ADMIN_EMAIL)role="admin";
+    else try{if((await getDoc(doc(db,"viewers",u.email))).exists())role="viewer"}catch(e){}
+    if(role)user=u;
+    else{denied="এই account এর প্যানেল দেখার অনুমতি নেই।";await signOut(auth);return}
   }
   ready=true;
   route();
@@ -1062,7 +1173,7 @@ async function shareCard(x,btn){
   g.strokeStyle="#FFC83D";g.lineWidth=6;g.beginPath();g.roundRect(64,210,952,760,32);g.stroke();
   if(ic)g.drawImage(ic,64,64,96*ic.width/ic.height,96);
   if(lg){const lw=96*lg.width/lg.height;g.drawImage(lg,1016-lw,64,lw,96)}
-  g.fillStyle="#FFC83D";g.font="700 40px 'Hind Siliguri',sans-serif";g.fillText(`${["","১ম","২য়","৩য়"][x.rank]||""} স্থান`,64,1050);
+  g.fillStyle="#FFC83D";g.font="700 40px 'Hind Siliguri',sans-serif";g.fillText(`${["","১ম","২য়","৩য়"][x.rank]||""} স্থান`,64,1050);
   g.fillStyle="#fff";let fs=80;do{g.font=`800 ${fs}px 'Hind Siliguri',sans-serif`;fs-=4}while(g.measureText(x.name).width>952&&fs>32);
   g.fillText(x.name,64,1140);
   g.fillStyle="#A9BEEA";g.font="500 36px 'Hind Siliguri',sans-serif";
@@ -1085,12 +1196,12 @@ async function board(){
   const cover=p=>[...p.ph].sort((x,y)=>x.rank-y.rank)[0].url;
   const top=a.slice(0,3);
   const pod=top.length?`<div class="pod">${[1,0,2].filter(i=>top[i]).map(i=>{const p=top[i];
-    return `<div class="b${i+1}"><img class="av" src="${esc(cover(p))}" alt=""><div class="step">${bn(i+1)}<br>${esc(p.name)}<small>${bn(p.pts)} পয়েন্ট</small></div></div>`}).join("")}</div>`:"";
-  const list=a.map((p,i)=>`<div class="lb ${i===0?"first":""}"><div class="rn">${bn(i+1)}</div><div><b>${esc(p.name)}</b><br><small>রোল ${esc(p.roll)} • ${GL[p.group]||""} ${esc(p.section||"")}</small></div><div class="pt">${bn(p.pts)}<small>পয়েন্ট</small></div></div>`).join("");
-  $("#bd").innerHTML=a.length?pod+list:`<div class="closed">এই মাসে এখনো কোনো ফলাফল প্রকাশ হয়নি।</div>`;
+    return `<div class="b${i+1}"><img class="av" src="${esc(cover(p))}" alt=""><div class="step">${bn(i+1)}<br>${esc(p.name)}<small>${bn(p.pts)} পয়েন্ট</small></div></div>`}).join("")}</div>`:"";
+  const list=a.map((p,i)=>`<div class="lb ${i===0?"first":""}"><div class="rn">${bn(i+1)}</div><div><b>${esc(p.name)}</b><br><small>রোল ${esc(p.roll)} • ${GL[p.group]||""} ${esc(p.section||"")}</small></div><div class="pt">${bn(p.pts)}<small>পয়েন্ট</small></div></div>`).join("");
+  $("#bd").innerHTML=a.length?pod+list:`<div class="closed">এই মাসে এখনো কোনো ফলাফল প্রকাশ হয়নি।</div>`;
   const wk=[...rows].sort((x,y)=>y.weekId.localeCompare(x.weekId)||x.rank-y.rank);
   if(wk.length){
-    $("#bd").insertAdjacentHTML("afterend",`<div class="card"><h2 style="margin-bottom:12px">সাপ্তাহিক বিজয়ীরা</h2><div class="bw">${wk.map((x,i)=>`<figure><span class="rk">${bn(x.rank)}</span><img src="${esc(x.url)}" onclick="window.open(this.src)" alt=""><figcaption><b>${esc(x.name)}</b>${fmt(x.weekId)} এর সপ্তাহ<button class="dl" data-i="${i}">শেয়ার কার্ড</button></figcaption></figure>`).join("")}</div></div>`);
+    $("#bd").insertAdjacentHTML("afterend",`<div class="card"><h2 style="margin-bottom:12px">সাপ্তাহিক বিজয়ীরা</h2><div class="bw">${wk.map((x,i)=>`<figure><span class="rk">${bn(x.rank)}</span><img src="${esc(x.url)}" data-lb alt=""><figcaption><b>${esc(x.name)}</b>${fmt(x.weekId)} এর সপ্তাহ<button class="dl" data-i="${i}">শেয়ার কার্ড</button></figcaption></figure>`).join("")}</div></div>`);
     document.querySelectorAll(".bw .dl").forEach(b=>b.onclick=()=>shareCard(wk[b.dataset.i],b));
   }
 }
@@ -1098,7 +1209,7 @@ async function board(){
 function route(){
   const h=location.hash;
   document.body.classList.toggle("dk",h!=="#/admin");
-  if(h==="#/admin"){ if(!ready)return; user?admin():login(); return }
+  if(h==="#/admin"){ if(!ready)return; if(user)admin();else{login(denied);denied=""} return }
   if(h==="#/board"){board();return}
   landing();
 }
