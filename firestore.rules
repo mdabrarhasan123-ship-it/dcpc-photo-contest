@@ -6,10 +6,10 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.token.email == 'mdabrarhasan123@gmail.com';
     }
-    // viewers/{email} document thakle shudhu dekhte parbe
+    // viewers/{email} document thakle team member: rating ar delete bade sob
     function isViewer() {
       return request.auth != null
-        && exists(/databases/$(db)/documents/viewers/$(request.auth.token.email));
+        && exists(/databases/$(db)/documents/viewers/$(request.auth.token.email.lower()));
     }
 
     function dhakaDow() { return (math.floor((request.time.toMillis() + 21600000) / 86400000) - 2) % 7; }
@@ -33,10 +33,12 @@ service cloud.firestore {
 
     match /config/{d} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, update: if isAdmin() || isViewer();
+      // ghoshona soranor jonno shudhu announce delete
+      allow delete: if isAdmin() || (isViewer() && d == 'announce');
     }
     match /viewers/{email} {
-      allow read: if isAdmin() || (request.auth != null && request.auth.token.email == email);
+      allow read: if isAdmin() || (request.auth != null && request.auth.token.email.lower() == email);
       allow write: if isAdmin();
     }
     match /submissions/{id} {
@@ -63,3 +65,4 @@ service cloud.firestore {
     }
   }
 }
+
