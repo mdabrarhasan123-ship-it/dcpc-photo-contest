@@ -1,60 +1,63 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
+  match /databases/{db}/documents {
+
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email == 'mdabrarhasan123@gmail.com';
     }
-    function hasWeek() {
-      return exists(/databases/$(database)/documents/config/week);
+    // viewers/{email} document thakle shudhu dekhte parbe
+    function isViewer() {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/viewers/$(request.auth.token.email));
     }
-    function week() {
-      return get(/databases/$(database)/documents/config/week).data;
+
+    function dhakaDow() { return (math.floor((request.time.toMillis() + 21600000) / 86400000) - 2) % 7; }
+    function hasCfg()   { return exists(/databases/$(db)/documents/config/week); }
+    function cfg()      { return get(/databases/$(db)/documents/config/week).data; }
+    // admin er set kora week shesh na howa porjonto config ei final; shuru er age submit bondho
+    function inCfg()    { return hasCfg() && 'startAt' in cfg() && request.time < cfg().endAt; }
+    function isOpen()   { return inCfg()
+                            ? (cfg().startAt <= request.time && request.time < cfg().closeAt && request.resource.data.weekId == cfg().start)
+                            : dhakaDow() != 6; }
+
+    // roll range: science A-G proti section 150 ta; business/humanities A=1-150, B=151-250
+    function rollOk(d) {
+      let r = int(d.roll);
+      return (d.group in ['business','humanities'])
+        ? ((d.section == 'A' && r >= 1 && r <= 150) || (d.section == 'B' && r >= 151 && r <= 250))
+        : (d.group == 'science' && d.section in ['A','B','C','D','E','F','G']
+            && r >= {'A':0,'B':1,'C':2,'D':3,'E':4,'F':5,'G':6}[d.section] * 150 + 1
+            && r <= {'A':1,'B':2,'C':3,'D':4,'E':5,'F':6,'G':7}[d.section] * 150);
     }
-    function submissionsOpen() {
-      return hasWeek()
-        && 'startAt' in week()
-        && week().startAt <= request.time
-        && request.time < week().closeAt
-        && request.resource.data.weekId == week().start;
-    }
-    match /config/{document} {
+
+    match /config/{d} {
       allow read: if true;
       allow write: if isAdmin();
     }
-    match /submissions/{submissionId} {
-      allow create: if submissionsOpen()
-        && request.resource.data.keys().hasAll([
-          'weekId', 'name', 'roll', 'phone', 'email', 'group',
-          'section', 'caption', 'url', 'winner', 'createdAt'
-        ])
-        && request.resource.data.keys().hasOnly([
-          'weekId', 'name', 'roll', 'phone', 'email', 'group',
-          'section', 'caption', 'url', 'winner', 'createdAt'
-        ])
-        && request.resource.data.winner == false
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 50
-        && request.resource.data.roll is string
-        && request.resource.data.roll.matches('^[0-9]{1,4}$')
-        && request.resource.data.phone is string
-        && request.resource.data.phone.matches('^01[3-9][0-9]{8}$')
-        && request.resource.data.email is string
-        && request.resource.data.email.matches('^[^@]+@gmail[.]com$')
-        && request.resource.data.group in ['science', 'business', 'humanities']
-        && request.resource.data.section is string
-        && request.resource.data.section.size() == 1
-        && request.resource.data.caption is string
-        && request.resource.data.caption.size() <= 200
-        && request.resource.data.url is string
-        && request.resource.data.url.matches('^https://res[.]cloudinary[.]com/.+')
-        && submissionId == request.resource.data.weekId + '_'
-          + request.resource.data.group + '_'
-          + request.resource.data.roll;
-      allow read, update, delete: if isAdmin();
+    match /viewers/{email} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.token.email == email);
+      allow write: if isAdmin();
     }
-    match /winners/{winnerId} {
+    match /submissions/{id} {
+      // create hole nirdisto ID te; ID te group+roll thakay ek roll theke ek week e sudhu ekta submission
+      allow create: if isOpen()
+        && request.resource.data.winner == false
+        && request.resource.data.keys().hasOnly(['weekId','name','roll','group','section','phone','email','caption','url','winner','createdAt'])
+        && request.resource.data.phone is string && request.resource.data.phone.matches('^01[3-9][0-9]{8}$')
+        && request.resource.data.email is string && request.resource.data.email.size() < 80 && request.resource.data.email.matches('^[^@ ]+@[^@ ]+\\.[^@ ]+$')
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 60
+        && request.resource.data.caption is string && request.resource.data.caption.size() <= 200
+        && request.resource.data.url is string && request.resource.data.url.matches('^https://res[.]cloudinary[.]com/.+')
+        && request.resource.data.roll is string && request.resource.data.roll.matches('[1-9][0-9]{0,3}')
+        && request.resource.data.group in ['science','business','humanities']
+        && request.resource.data.section is string && request.resource.data.section.size() == 1
+        && rollOk(request.resource.data)
+        && id == request.resource.data.weekId + '_' + request.resource.data.group + '_' + request.resource.data.roll;
+      allow read: if isAdmin() || isViewer();
+      allow update, delete: if isAdmin();
+    }
+    match /winners/{id} {
       allow read: if true;
       allow write: if isAdmin();
     }
