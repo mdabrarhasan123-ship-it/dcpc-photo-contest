@@ -8,7 +8,7 @@
 <meta property="og:title" content="DCPC Weekly Photo Contest">
 <meta name="description" content="Dhaka College Photography Club-এর সাপ্তাহিক ফটোগ্রাফি কন্টেস্ট। তোমার সেরা ছবি জমা দাও, বিজয়ী হও।">
 <meta property="og:description" content="DCPC Weekly Photo Contest — এখানে ছবি কথা বলে।">
-<meta property="og:image" content="https://dcpc-photo-contest.vercel.app/clgbag.jpeg">
+<meta property="og:image" content="https://dcpc-photo-contest.vercel.app/dc pukur.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
@@ -522,7 +522,7 @@ body:has(.ad){--p:#ffc83d;--mut:#a9beea;background:#070b26;color:var(--ink)}
   .ad-tabs button{flex:none;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.hud .af,.hof img{transition:none}}
-.ad.rom :is([data-act="auto"],[data-act="reset"],[data-act="ann"],[data-act="hide"],[data-act="finalize"],[data-act="del"],[data-act="spot"],[data-act="rank"],.dock){display:none!important}
+.ad.rom :is([data-act="auto"],[data-act="reset"],[data-act="finalize"],[data-act="del"],[data-act="rank"]){display:none!important}
 .ad .fchips button:not(.on),.ad .jc .row button:not(.gold):not(.del){background:#ffffff14;color:var(--ink);border:1px solid var(--line)}
 </style>
 </head>
@@ -673,7 +673,7 @@ async function landing(){
   app.innerHTML=`<div class="wrap lp">
  
   <header class="lp-nav"><div class="lp-nav-in">${ICON}<nav class="lp-links" aria-label="প্রধান নেভিগেশন"><a href="#week">এই সপ্তাহ</a><a href="#f">ছবি জমা</a><a href="#/board">মাসের সেরা</a></nav><img class="crest" src="dc-logo.png" alt="Dhaka College"></div></header>
-  <div class="cover"><img class="cv-img" src="clgbag.jpeg" alt="" onerror="this.remove()">
+  <div class="cover"><img class="cv-img" src="dc pukur.jpg" alt="" onerror="this.remove()">
     <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="af"></b><div class="exif"><span>f/1.8</span><span>1/500</span><span>ISO 100</span></div></div>
     <div class="cv-top">${ICON}<img class="crest" src="dc-logo.png" alt="Dhaka College" onerror="this.style.visibility='hidden'"></div>
     <div class="cv-txt">
@@ -853,14 +853,14 @@ async function admin(){
   const MEDAL=["","🥇","🥈","🥉"];
   app.innerHTML=`<div class="ad${RO?" rom":""}">
     <header class="ad-top">
-      <div class="ad-brand">${ICON}<div><b>${RO?"DCPC Viewer":"DCPC Admin"}</b><small>Weekly Photo Contest</small></div>${RO?'<span class="ro">শুধু দেখা</span>':""}</div>
+      <div class="ad-brand">${ICON}<div><b>${RO?"DCPC Team":"DCPC Admin"}</b><small>Weekly Photo Contest</small></div>${RO?'<span class="ro">রেটিং ও ডিলিট বন্ধ</span>':""}</div>
       <div class="ad-act"><button class="ghost" id="seeSite">🌐 সাইট দেখো</button><button class="ghost" id="out">⎋ Logout</button></div>
     </header>
     <nav class="ad-tabs" id="tabs">
       <button data-t="dash" class="on"> ড্যাশবোর্ড</button>
-      <button data-t="judge">${RO?"ছবিগুলো":"Judgement"}</button>
+      <button data-t="judge">Judgement</button>
       <button data-t="month"> মাসের সেরা</button>
-      ${RO?"":'<button data-t="set"> সেটিংস</button>'}
+      <button data-t="set"> সেটিংস</button>
     </nav>
     <main id="pane"></main>
   </div><div id="toasts"></div><div id="modal"></div>`;
@@ -917,7 +917,7 @@ async function admin(){
     <div class="ad-card"><h3> চলমান সপ্তাহ: ${fmt(S.w.start)} – ${fmt(S.w.end)}</h3><div class="tlw">${tl}</div></div>
     <div class="ad-card"><h3> বিভাগ অনুযায়ী</h3>${Object.entries(byG).map(([g,n])=>`<div class="bg"><span class="bd ${g}">${GL[g]}</span><div class="bar"><u class="${g}" style="width:${n/mx*100}%"></u></div><b>${bn(n)}</b></div>`).join("")}</div>
     <div class="ad-card"><h3> সাম্প্রতিক সাবমিশন</h3>${rec.length?`<div class="recent">${rec.map(x=>`<img src="${esc(x.url)}" data-act="open" data-id="${x.id}">`).join("")}</div>`:`<div class="none">এখনো কোনো সাবমিশন আসেনি</div>`}</div>
-    <button class="go" data-act="go" data-t="judge">${RO?"সব ছবি দেখো":"Go to judgement"}</button>`};
+    <button class="go" data-act="go" data-t="judge">Go to judgement</button>`};
 
   /* ---------- judging ---------- */
   const card=(x,i)=>`<div class="jc ${x.rank?"w":""}" draggable="${!RO}" data-id="${x.id}">
@@ -947,7 +947,7 @@ async function admin(){
     <div class="prog" id="prog">${progHtml()}</div>
     <div class="podium">${podium()}</div>
     <div class="jgrid" id="grid">${gridHtml(flt())}</div>
-    ${RO?"":`<div class="dock">
+    ${`<div class="dock">
       <button class="ghost" data-act="auto">Top 3 from score</button>
       <button class="ghost" data-act="reset">Rank reset</button>
       <button class="gold" data-act="ann">Live the announcement</button>
@@ -1011,7 +1011,7 @@ async function admin(){
     $("#modal").innerHTML=`<div class="vw"><button class="vw-x ghost" data-v="close">✕</button><button class="vw-n l" data-v="prev">‹</button><button class="vw-n r" data-v="next">›</button>
       <img src="${esc(x.url)}" alt="">
       <div class="vw-i"><b>${who(x)}</b>${S.anon?"":badge(x)}<span>${bn(vi+1)}/${bn(vl.length)}</span>
-        ${S.anon||RO?"":`<small style="display:block;margin-top:4px">📞 <a href="tel:${esc(x.phone||"")}" style="color:inherit">${esc(x.phone||"—")}</a> • ✉️ ${esc(x.email||"—")}</small>`}
+        ${S.anon?"":`<small style="display:block;margin-top:4px">📞 <a href="tel:${esc(x.phone||"")}" style="color:inherit">${esc(x.phone||"—")}</a> • ✉️ ${esc(x.email||"—")}</small>`}
         ${RO?"":`<div class="scr"><input type="number" min="0" max="100" step="0.5" value="${x.score??""}" placeholder="নম্বর" data-vsc></div>
         <div class="row">${[1,2,3].map(r=>`<button class="${x.rank===r?"gold":""}" data-v="rank" data-r="${r}">${MEDAL[r]}</button>`).join("")}<button class="ghost" data-v="rank" data-r="0">✕</button></div>`}</div>
       ${x.caption?`<div>${esc(x.caption)}</div>`:""}
@@ -1057,7 +1057,7 @@ async function admin(){
       <div class="prev" id="prev"></div>
       <div class="row"><button class="ghost" id="nx">➡️ পরের সপ্তাহের প্রিসেট</button><button id="sv">💾 Save ও লাইভ করো</button></div></div>
       <div class="ad-card"><h3>ℹ️ পয়েন্ট</h3><p class="muted">🥇 ${bn(POINTS[1])} • 🥈 ${bn(POINTS[2])} • 🥉 ${bn(POINTS[3])} পয়েন্ট। বদলাতে চাইলে কোডের <b>POINTS</b> লাইন বদলাও।</p></div>`;
-    pane.insertAdjacentHTML("beforeend",`<div class="ad-card"><h3>👁 Viewer (শুধু দেখতে পারবে)</h3>
+    pane.insertAdjacentHTML("beforeend",`<div class="ad-card" id="vcard" ${RO?"hidden":""}><h3>👁 টিম মেম্বার (রেটিং ও ডিলিট বাদে সব পারবে)</h3>
       <p class="muted">আগে Firebase Console → Authentication থেকে user বানাও, তারপর সেই email এখানে যোগ করো।</p>
       <div class="tool"><input id="ve" type="email" placeholder="viewer@gmail.com" style="flex:1"><button id="va">যোগ করো</button></div><div id="vl"></div></div>`);
     const viewers=async()=>{try{const q=await getDocs(collection(db,"viewers"));
@@ -1067,7 +1067,7 @@ async function admin(){
     $("#va").onclick=async()=>{const m=$("#ve").value.trim().toLowerCase();
       if(!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(m))return toast("সঠিক email দাও",false);
       try{await setDoc(doc(db,"viewers",m),{addedAt:serverTimestamp()});$("#ve").value="";toast("Viewer যোগ হয়েছে");viewers()}catch(e){toast("হয়নি: "+(e.code||e.message),false)}};
-    viewers();
+    if(!RO)viewers();
     const prev=()=>{const s=$("#s").value,e=$("#e").value,c=$("#c").value,t=iso(new Date()),box=$("#prev");let m;
       if(!s||!e||!c)m="তিনটি তারিখই দাও";
       else if(!(s<=c&&c<=e))m="⚠️ ক্রম হতে হবে: শুরু ≤ জমার শেষ ≤ শেষ";
@@ -1091,7 +1091,7 @@ async function admin(){
   /* ---------- events ---------- */
   pane.onclick=async e=>{
     const wa=e.target.closest("[data-act]")?.dataset.act;
-    if(RO&&["rank","auto","reset","ann","hide","finalize","del","spot"].includes(wa))return;
+    if(RO&&["rank","auto","reset","finalize","del"].includes(wa))return;
     const b=e.target.closest("[data-act]");if(!b)return;
     const a=b.dataset.act,id=b.dataset.id;
     if(a==="open")return openVW(id);
@@ -1152,9 +1152,11 @@ onAuthStateChanged(auth,async u=>{
   user=null;role=null;
   if(u){
     if(u.email===ADMIN_EMAIL)role="admin";
-    else try{if((await getDoc(doc(db,"viewers",u.email))).exists())role="viewer"}catch(e){}
+    else try{if((await getDoc(doc(db,"viewers",u.email.toLowerCase()))).exists())role="viewer";
+      else denied=u.email+" টিম লিস্টে নেই। Admin সেটিংস থেকে এই email যোগ করবে।"}
+      catch(e){denied="টিম লিস্ট পড়া যায়নি ("+(e.code||e.message)+")। Firebase এ নতুন rules Publish করা হয়েছে কিনা দেখো।"}
     if(role)user=u;
-    else{denied="এই account এর প্যানেল দেখার অনুমতি নেই।";await signOut(auth);return}
+    else{await signOut(auth);return}
   }
   ready=true;
   route();
